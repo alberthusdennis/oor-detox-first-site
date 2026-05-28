@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOR Detox Meaning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>OOR - Detox Meaning</h1>
+        <p class="sub-author">Created by Alberthus Dennis</p>
+        <input type="text" id="searchInput" placeholder="Cari judul lagu atau artis...">
+        <div id="categoryContainer" class="category-container"></div>
+    </header>
+
+    <main id="songContainer">
+        <div class="loading-spinner" id="loadingIndicator">Memuat lagu...</div>
+    </main>
+
+    <div id="songModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <img id="modalImage" class="modal-image" src="" alt="Album cover">
+                <div class="modal-header-text">
+                    <h2 id="modalTitle"></h2>
+                    <span id="modalArtist" class="modal-artist"></span>
+                    <span id="modalGenre" class="genre-badge"></span>
+                </div>
+            </div>
+            <hr class="modal-divider">
+            <div id="modalLyrics" class="modal-lyrics"></div>
+            <hr class="modal-divider">
+            <p id="modalMeaning"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

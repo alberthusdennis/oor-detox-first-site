@@ -1,0 +1,421 @@
+/* ==========================================
+   RESET & VARIABEL DASAR (CYBERPUNK THEME)
+   ========================================== */
+:root {
+    --bg-primary: #0b0f19;
+    --bg-surface: #161f30;
+    --bg-input: #212e46;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #2f80ed;
+    --favorite-color: #ff4757;
+    --border-radius: 8px;
+    --transition: all 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+}
+
+/* ==========================================
+   LAYOUT HEADER & INPUT PENCARIAN
+   ========================================== */
+header {
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+header h1::after {
+    content: '.';
+    color: var(--accent);
+}
+
+header .sub-author {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: -1rem;
+    margin-bottom: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    font-style: italic;
+}
+
+#searchInput {
+    width: 100%;
+    max-width: 500px;
+    padding: 0.8rem 1.2rem;
+    font-size: 1rem;
+    background-color: var(--bg-input);
+    border: 2px solid transparent;
+    border-radius: var(--border-radius);
+    color: var(--text-main);
+    outline: none;
+    transition: var(--transition);
+}
+
+#searchInput:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(47, 128, 237, 0.3);
+}
+
+#searchInput::placeholder {
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   TOMBOL KATEGORI & FAVORIT
+   ========================================== */
+.category-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    background-color: var(--bg-surface);
+    border: 1px solid #29292e;
+    color: var(--text-muted);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.category-btn:hover {
+    border-color: var(--text-muted);
+    color: var(--text-main);
+}
+
+.category-btn.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #121214;
+    font-weight: 600;
+}
+
+.fav-category-btn.active {
+    background-color: var(--favorite-color) !important;
+    border-color: var(--favorite-color) !important;
+    color: #121214 !important;
+}
+
+/* ==========================================
+   KARTU LAGU (GRID SYSTEM)
+   ========================================== */
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.song-card {
+    background-color: var(--bg-surface);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid #29292e;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    position: relative;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.song-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 20px rgba(47, 128, 237, 0.15);
+}
+
+.song-card h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.2rem;
+    padding-right: 2rem;
+}
+
+.song-card .artist {
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.genre-badge {
+    align-self: flex-start;
+    background-color: var(--bg-input);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    border: 1px solid #323238;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 2rem;
+}
+
+.fav-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 10;
+    line-height: 1;
+}
+
+.fav-btn:hover {
+    color: var(--favorite-color);
+    transform: scale(1.2);
+}
+
+.fav-btn.active {
+    color: var(--favorite-color);
+    text-shadow: 0 0 8px rgba(255, 71, 87, 0.6);
+}
+
+/* ==========================================
+   JENDELA MODAL
+   ========================================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--bg-surface);
+    border: 2px solid var(--bg-input);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(47, 128, 237, 0.2);
+    animation: modalSlideUp 0.3s ease;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+@keyframes modalSlideUp {
+    from { 
+        transform: translateY(30px); 
+        opacity: 0; 
+    }
+    to { 
+        transform: translateY(0); 
+        opacity: 1; 
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 20;
+}
+
+.close-btn:hover {
+    color: var(--accent);
+}
+
+/* Modal Header dengan Image */
+.modal-header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.modal-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    background-color: var(--bg-input);
+}
+
+.modal-header-text {
+    flex: 1;
+}
+
+.modal-header-text h2 {
+    font-size: 1.8rem;
+    color: var(--text-main);
+    margin-bottom: 0.25rem;
+    padding-right: 0;
+}
+
+.modal-artist {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1rem;
+    display: inline-block;
+    margin-right: 0.75rem;
+}
+
+.modal-header-text .genre-badge {
+    display: inline-block;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.modal-divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--bg-input), transparent);
+    margin: 1.25rem 0;
+}
+
+.modal-lyrics {
+    white-space: pre-wrap;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    font-style: italic;
+    text-align: left;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#modalMeaning {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-main);
+    text-align: left;
+}
+
+/* Scrollbar Styling */
+.modal-content::-webkit-scrollbar,
+.modal-lyrics::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track,
+.modal-lyrics::-webkit-scrollbar-track {
+    background: var(--bg-surface);
+    border-radius: 8px;
+}
+
+.modal-content::-webkit-scrollbar-thumb,
+.modal-lyrics::-webkit-scrollbar-thumb {
+    background: var(--bg-input);
+    border-radius: 8px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover,
+.modal-lyrics::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    text-align: center;
+    padding: 2rem;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: none;
+}
+
+/* Animasi */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    main { 
+        grid-template-columns: 1fr; 
+    }
+    
+    header h1 { 
+        font-size: 2rem; 
+    }
+    
+    .modal-content { 
+        padding: 1.25rem; 
+        width: 95%;
+    }
+    
+    .modal-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .modal-image {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .modal-header-text h2 {
+        font-size: 1.4rem;
+    }
+}
