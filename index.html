@@ -18,6 +18,12 @@
         <div class="loading-spinner" id="loadingIndicator">Memuat lagu...</div>
     </main>
 
+    <!-- Tombol reset favorit -->
+    <div class="reset-container">
+        <button id="resetFavBtn" class="reset-fav-btn">🗑️ Reset Semua Favorit</button>
+    </div>
+
+    <!-- Modal untuk detail lagu -->
     <div id="songModal" class="modal">
         <div class="modal-content">
             <span class="close-btn">&times;</span>
@@ -33,6 +39,18 @@
             <div id="modalLyrics" class="modal-lyrics"></div>
             <hr class="modal-divider">
             <p id="modalMeaning"></p>
+        </div>
+    </div>
+
+    <!-- Modal konfirmasi hapus semua favorit (kustom) -->
+    <div id="confirmResetModal" class="modal">
+        <div class="modal-content confirm-modal-content">
+            <h3>⚠️ Hapus Semua Favorit</h3>
+            <p>Yakin mau hapus semua lagu favorit? Tindakan ini tidak bisa dibatalkan.</p>
+            <div class="confirm-buttons">
+                <button id="confirmResetYes" class="confirm-btn confirm-danger">Ya, Hapus Semua</button>
+                <button id="confirmResetNo" class="confirm-btn confirm-cancel">Batal</button>
+            </div>
         </div>
     </div>
 
