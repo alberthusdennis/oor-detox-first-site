@@ -117,8 +117,8 @@ header .sub-author {
 }
 
 .fav-category-btn.active {
-    background-color: var(--favorite-color) !important;
-    border-color: var(--favorite-color) !important;
+    background-color: #ff2a6d !important;
+    border-color: #ff2a6d !important;
     color: #121214 !important;
 }
 
@@ -213,7 +213,7 @@ main {
 }
 
 /* ==========================================
-   JENDELA MODAL
+   JENDELA MODAL (umum)
    ========================================== */
 .modal {
     display: none;
@@ -247,14 +247,59 @@ main {
     padding: 2rem;
 }
 
+/* Modal konfirmasi khusus */
+.confirm-modal-content {
+    max-width: 400px;
+    text-align: center;
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.confirm-btn {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.confirm-danger {
+    background-color: #ff2a6d;
+    color: white;
+}
+
+.confirm-danger:hover {
+    background-color: #d91a5c;
+    transform: scale(1.02);
+}
+
+.confirm-cancel {
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--text-muted);
+}
+
+.confirm-cancel:hover {
+    background-color: var(--bg-surface);
+    border-color: var(--accent);
+}
+
 @keyframes modalSlideUp {
-    from { 
-        transform: translateY(30px); 
-        opacity: 0; 
+    from {
+        transform: translateY(30px);
+        opacity: 0;
     }
-    to { 
-        transform: translateY(0); 
-        opacity: 1; 
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
     }
 }
 
@@ -378,43 +423,68 @@ main {
     display: none;
 }
 
+/* Tombol reset favorit */
+.reset-container {
+    max-width: 800px;
+    margin: 1rem auto 0 auto;
+    text-align: center;
+}
+
+.reset-fav-btn {
+    background-color: #ff2a6d;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.reset-fav-btn:hover {
+    background-color: #d91a5c;
+    transform: scale(1.02);
+}
+
 /* Animasi */
 @keyframes fadeIn {
-    from { 
-        opacity: 0; 
-        transform: translateY(10px); 
+    from {
+        opacity: 0;
+        transform: translateY(10px);
     }
-    to { 
-        opacity: 1; 
-        transform: translateY(0); 
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
 /* Responsive */
 @media (max-width: 480px) {
-    main { 
-        grid-template-columns: 1fr; 
+    main {
+        grid-template-columns: 1fr;
     }
-    
-    header h1 { 
-        font-size: 2rem; 
+
+    header h1 {
+        font-size: 2rem;
     }
-    
-    .modal-content { 
-        padding: 1.25rem; 
+
+    .modal-content {
+        padding: 1.25rem;
         width: 95%;
     }
-    
+
     .modal-header {
         flex-direction: column;
         text-align: center;
     }
-    
+
     .modal-image {
         width: 80px;
         height: 80px;
     }
-    
+
     .modal-header-text h2 {
         font-size: 1.4rem;
     }
